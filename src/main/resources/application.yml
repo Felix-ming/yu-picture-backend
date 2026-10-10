@@ -1,0 +1,89 @@
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+spring:
+  application:
+    name: yu-picture-backend
+  mail:
+    protocol: smtp # 邮件协议(Simple Mail Transfer Protocol)
+    host: smtp.qq.com # 邮箱服务器地址(QQ)
+    port: 465 # SSL 加密的端口(QQ 邮箱支持 465 或 587)
+    username: ${email.username}
+    password: ${email.password}
+    nickname: 智绘云图库 # 发件人昵称
+    default-encoding: utf-8
+    properties:
+      mail:
+        smtp:
+          auth: true # 启动认证
+          ssl:
+            enable: true # 启动 SSL
+          socketFactory:
+            port: 465
+            class: javax.net.ssl.SSLSocketFactory
+        debug: true # 开启调试模式, 生产环境不建议开启
+    # 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://121.37.225.27:3306/picture
+    username: picture_root
+    password: picture_root
+
+email:
+  username: 2952174004@qq.com # 你的 QQ 邮箱
+  password: kwqupyzvhviqdhbh # 16 位授权码
+
+  # Redis 配置
+  redis:
+    database: 0
+    host: 121.37.225.27
+    port: 6379
+    password: 123456
+    timeout: 5000
+  session:
+    store-type: redis
+    timeout: 2592000
+
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDelete
+      logic-delete-value: 1 #逻辑删除值（默认为1）
+      logic-not-delete-value: 0 # 逻辑未删除值（默认为0）
+    enable-sql-runner: true
+
+
+
+# 接口文档配置
+knife4j:
+  enable: true
+  openapi:
+    title: "接口文档"
+    version: 1.0
+    group:
+      default:
+        api-rule: package
+        api-rule-resources:
+          - com.yupi.yupicturebackend.controller
+
+cos:
+  client:
+    host: https://picture-1376619327.cos.ap-guangzhou.myqcloud.com
+    secretId: AKIDpeGhuwmP2LagaP4byBF9sQr7C6rRnvqa
+    secretKey: by74oMgmiQvFLFwQgjbHoFVfhV7ey4xf
+    region: ap-guangzhou
+    bucket: picture-1376619327
+
+aliYunAi:
+  apiKey: sk-1967ee40cebe4ca6a743497b1176b5c9
+
